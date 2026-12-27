@@ -1,4 +1,14 @@
-const API_BASE = 'http://localhost:8080/api';
+const API_BASE = (() => {
+    if (window.API_BASE_URL) return window.API_BASE_URL;
+    const { protocol, hostname } = window.location;
+    if (hostname.includes('-3000.app.github.dev')) {
+        return `${protocol}//${hostname.replace('-3000.', '-8080.')}/api`;
+    }
+    if (hostname === 'localhost' || hostname === '127.0.0.1') {
+        return 'http://localhost:8080/api';
+    }
+    return '/api';
+})();
 
 const api = {
     getAuthToken() {
