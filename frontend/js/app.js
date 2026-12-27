@@ -24,6 +24,11 @@ function setupEventListeners() {
     });
     
     document.getElementById('loginBtnSubmit')?.addEventListener('click', handleLogin);
+    document.getElementById('demoLoginBtn')?.addEventListener('click', () => {
+        document.getElementById('loginEmail').value = 'admin@demo.local';
+        document.getElementById('loginPassword').value = 'Demo1234!';
+        handleLogin();
+    });
     document.getElementById('registerBtnSubmit')?.addEventListener('click', handleRegister);
     
     document.querySelectorAll('.nav-links a').forEach(link => {
