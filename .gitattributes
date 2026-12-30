@@ -1,0 +1,2 @@
+# Treat report sources as documentation, not project code
+*.tex linguist-documentation
